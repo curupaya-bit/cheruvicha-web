@@ -68,7 +68,7 @@
       transition: color 0.2s;
     }
     .nav-links a:hover { color: #9B3520; }
-    @media (max-width: 640px) { .nav-links { display: none; } }
+    @media (max-width: 980px) { .nav-links { display: none; } }
 
     /* HERO */
     .hero {
@@ -570,7 +570,7 @@
     .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
     .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
     .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
-    @media (max-width: 640px) {
+    @media (max-width: 980px) {
       .nav-toggle { display: block; }
       .nav-links.abierto { display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0; background: #F2EBE0; border-bottom: 1px solid #DDD4CB; box-shadow: 0 8px 16px rgba(0,0,0,.1); padding: 6px 0 10px; }
       .nav-links.abierto a { display: block; padding: 13px clamp(20px, 5vw, 64px); font-size: 0.85rem; }
@@ -763,6 +763,34 @@
   </div>
 </section>
 
+<!-- OTRAS ACTIVIDADES -->
+<section class="section section-alt" id="actividades">
+  <div class="section-head reveal">
+    <span class="section-label">Otras actividades</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="section-title reveal">Más que ganadería</div>
+  <p class="section-desc reveal reveal-d1">Curupayá S.A. combina en sus campos de Corrientes la cría bovina, la forestación y la producción de yerba mate.</p>
+
+  <div class="cat reveal" id="forestal">
+    <div class="cat-head"><h3 class="cat-title">Forestación</h3><span class="cat-edad">Pino</span></div>
+    <p class="cat-desc">Plantamos y cuidamos nuestros pinares desde el plantín hasta la cosecha. La madera completa su ciclo en el Aserradero Induba S.R.L., en Candelaria, Misiones, donde la familia une la producción primaria con la industria.</p>
+    <div class="cat-fotos tres">
+      <img src="images/forestal/forestal-1.jpg" alt="Plantín de pino recién plantado – Curupayá S.A." loading="lazy">
+      <img src="images/forestal/forestal-2.jpg" alt="Línea de plantación de pinos – Curupayá S.A." loading="lazy">
+      <img src="images/forestal/forestal-3.jpg" alt="Raleo con motosierra en el pinar – Curupayá S.A." loading="lazy">
+      <img src="images/forestal/forestal-4.jpg" alt="Forwarder cargando rollizos en el pinar – Curupayá S.A." loading="lazy">
+      <img src="images/forestal/forestal-5.jpg" alt="Rollizos de pino listos para el aserradero – Curupayá S.A." loading="lazy">
+      <img src="images/forestal/forestal-6.jpg" alt="Plantines en la línea de plantación – Curupayá S.A." loading="lazy">
+    </div>
+  </div>
+
+  <div class="cat reveal" id="yerba">
+    <div class="cat-head"><h3 class="cat-title">Yerba mate</h3></div>
+    <p class="cat-desc">En nuestros campos también producimos yerba mate.</p>
+  </div>
+</section>
+
 <!-- GALERIA -->
 <section class="section section-alt" id="galeria">
   <div class="section-head reveal">
@@ -794,6 +822,7 @@
         <li><a href="#genetica">Genética</a></li>
         <li><a href="#campos">Nuestros campos</a></li>
         <li><a href="#reproductores">Reproductores</a></li>
+        <li><a href="#actividades">Otras actividades</a></li>
         <li><a href="#galeria">Galería</a></li>
       </ul>
     </div>
