@@ -4,7 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cabaña El Cherubicha – Braford · Corrientes, Argentina</title>
-  <meta name="description" content="Cabaña El Cherubicha – Genética Braford seleccionada para el nordeste argentino. Toros y vaquillonas de pedigree. Curupayá S.A., Corrientes.">
+  <meta name="description" content="Cabaña El Cherubicha: toros Braford de 2 años en venta, criados a campo en Corrientes. Más de 25 años de inseminación y selección genética. Curupayá S.A.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cabaña El Cherubicha">
+  <meta property="og:title" content="Cabaña El Cherubicha – Toros Braford en Corrientes">
+  <meta property="og:description" content="Toros Braford de 2 años en venta, criados a campo en Corrientes. Más de 25 años de inseminación y selección. Curupayá S.A.">
+  <meta property="og:url" content="https://elcherubicha.com.ar/">
+  <meta property="og:image" content="https://elcherubicha.com.ar/images/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_AR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -406,6 +418,7 @@
       transition: opacity 0.2s;
     }
     .galeria-img:hover { opacity: 0.88; }
+    .galeria-img { cursor: zoom-in; }
     .galeria-img.tall {
       aspect-ratio: 3/4;
       grid-row: span 1;
@@ -550,6 +563,18 @@
     footer { padding-bottom: 96px !important; }
     .wa-float svg { width: 26px; height: 26px; fill: #fff; flex-shrink: 0; }
     @media (max-width: 480px) { .wa-float span { display: none; } .wa-float { padding: 14px; } }
+
+    /* MENÚ EN CELULAR */
+    .nav-toggle { display: none; background: none; border: 0; width: 46px; height: 46px; cursor: pointer; color: #5A3D30; padding: 10px; border-radius: 8px; }
+    .nav-toggle span { display: block; height: 2px; background: currentColor; margin: 6px 0; border-radius: 2px; transition: transform .2s, opacity .2s; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    @media (max-width: 640px) {
+      .nav-toggle { display: block; }
+      .nav-links.abierto { display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0; background: #F2EBE0; border-bottom: 1px solid #DDD4CB; box-shadow: 0 8px 16px rgba(0,0,0,.1); padding: 6px 0 10px; }
+      .nav-links.abierto a { display: block; padding: 13px clamp(20px, 5vw, 64px); font-size: 0.85rem; }
+    }
   </style>
 </head>
 <body>
@@ -559,7 +584,8 @@
   <a class="nav-brand" href="#">
     <img class="nav-logo" src="images/logo.png" alt="Cabaña El Cherubicha">
   </a>
-  <ul class="nav-links">
+  <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links" id="menu">
     <li><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Inicio</a></li>
     <li><a href="nosotros.html">Nosotros</a></li>
     <li><a href="#raza">La raza</a></li>
@@ -744,9 +770,12 @@
     <div class="section-line"></div>
   </div>
   <div class="galeria-grid">
-    <img class="galeria-img reveal" src="images/IMG_4788.jpeg" alt="Toro Braford – El Cherubicha">
-    <img class="galeria-img reveal reveal-d1" src="images/IMG_6901.jpeg" alt="Ternero Braford – El Cherubicha">
-    <img class="galeria-img reveal reveal-d2" src="images/IMG_8299.jpeg" alt="Terneros Braford – Cabaña El Cherubicha" style="object-position: center 30%;">
+    <img class="galeria-img reveal" src="images/galeria/galeria-1.jpg" alt="Carpinchos en el estero de San Marcelo – Cabaña El Cherubicha" loading="lazy">
+    <img class="galeria-img reveal reveal-d1" src="images/galeria/galeria-2.jpg" alt="Manchitas, potranca overa, en Don Tulio – Cabaña El Cherubicha" loading="lazy">
+    <img class="galeria-img reveal reveal-d2" src="images/galeria/galeria-3.jpg" alt="Vacas y terneros bajo la lluvia en Don Tulio – Cabaña El Cherubicha" loading="lazy">
+    <img class="galeria-img reveal" src="images/galeria/galeria-4.jpg" alt="Hermanos de embrión, hijos de Mitaí, en el comedero – Cabaña El Cherubicha" loading="lazy">
+    <img class="galeria-img reveal reveal-d1" src="images/galeria/galeria-5.jpg" alt="Ternero recién nacido junto a su madre – Cabaña El Cherubicha" loading="lazy">
+    <img class="galeria-img reveal reveal-d2" src="images/galeria/galeria-6.jpg" alt="El pony de la casa entre los pinares de Don Tulio – Cabaña El Cherubicha" loading="lazy">
   </div>
 </section>
 
@@ -797,7 +826,7 @@
   <img alt="">
 </div>
 <script>
-  document.querySelectorAll('.cat-fotos img').forEach(img => img.addEventListener('click', () => {
+  document.querySelectorAll('.cat-fotos img, .galeria-img').forEach(img => img.addEventListener('click', () => {
     const v = document.getElementById('visor'); v.querySelector('img').src = img.src; v.querySelector('img').alt = img.alt; v.classList.add('abierto');
   }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('visor').classList.remove('abierto'); });
@@ -807,5 +836,14 @@
   <span>Consultar</span>
 </a>
 
+<script>
+  (function(){
+    var b=document.querySelector('.nav-toggle'), m=document.getElementById('menu');
+    if(!b||!m) return;
+    function cerrar(){ m.classList.remove('abierto'); b.setAttribute('aria-expanded','false'); b.setAttribute('aria-label','Abrir menú'); }
+    b.addEventListener('click', function(){ var a=m.classList.toggle('abierto'); b.setAttribute('aria-expanded', a?'true':'false'); b.setAttribute('aria-label', a?'Cerrar menú':'Abrir menú'); });
+    m.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', cerrar); });
+  })();
+</script>
 </body>
 </html>
